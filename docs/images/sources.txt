@@ -44,3 +44,11 @@ fable-199.gif | @Andrew_Blumson | https://x.com/Andrew_Blumson/status/2120599812
 fable-007.gif | @emollick | https://x.com/emollick/status/2119876449494540554 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/007.gif
 fable-130.gif | @emollick | https://x.com/emollick/status/2120248525254742318 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/130.gif
 fable-125.gif | @mattshumer_ | https://x.com/mattshumer_/status/2120282133503820150 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/125.gif
+
+2026-11-25 game additions
+cs2-web.jpg | CS2 WEB 粉丝制作 | 浏览器内大厅实拍 | https://cs2web.playfan.online/battle.html
+fable-398.gif | @kevin_t_ngo | https://x.com/kevin_t_ngo/status/2125119969109418333 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/398.gif
+fable-401.gif | @kevin_t_ngo | https://x.com/kevin_t_ngo/status/2125321244686029289 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/401.gif
+fable-379.gif | @Rubzem | https://x.com/Rubzem/status/2124142554371502140 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/379.gif
+fable-389.gif | @Thaxnay | https://x.com/Thaxnay/status/2124574054296219939 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/389.gif
+fable-402.gif | @sprezzyyy | https://x.com/sprezzyyy/status/2125321545665192054 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/402.gif
