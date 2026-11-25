@@ -1,19 +1,107 @@
-const games = window.GAMES;
-let filter='all';
-const grid=document.querySelector('#games');
-const search=document.querySelector('#search');
-function render(){
-const term=search.value.trim().toLocaleLowerCase();
-const visible=games.filter(g=>(filter==='all'||g.category===filter||(filter==='fable'&&g.model==='Fable 5.2'))&&`${g.title} ${g.genre} ${g.author} ${g.mode} ${g.model||''}`.toLocaleLowerCase().includes(term));
-grid.replaceChildren();
-visible.forEach(g=>{const card=document.createElement('article');card.className='game-card';card.innerHTML=`<a class="game-cover cover-${g.art}" href="${g.url}" target="_blank" rel="noopener noreferrer" aria-label="在新窗口游玩 ${g.title}"><img src="images/${g.image||(g.art==='hex'?'hex-art':g.art)+'.jpg'}" alt="${g.title}${g.art==='hex'?'角色原画':'游戏画面'}" loading="lazy"><span class="game-num">${String(games.indexOf(g)+1).padStart(2,'0')} / EXTERNAL</span><span class="go-arrow">↗</span></a><div class="game-meta">${g.genre} · 外部作品 ${g.model?`<span class="model-badge">${g.model}</span>`:''}</div><h3><a href="${g.url}" target="_blank" rel="noopener noreferrer">${g.title}</a></h3><p>${g.desc}</p><div class="game-source"><a href="${g.source}" target="_blank" rel="noopener noreferrer">${g.author} ↗</a><span>${g.mode}</span></div>`;grid.append(card)});
-document.querySelector('#empty').hidden=visible.length>0;
-document.querySelector('#count').textContent=`显示 ${visible.length} / ${games.length} 个入口 · ¹ 依据精选目录的收录说明`;
+const games = window.GAMES.filter(game => game.availability !== 'maintenance');
+const pageSize = 9;
+const featured = ['fable-173', 'fable-398', 'fable-379', 'fable-401', 'fable-131', 'fable-329'];
+const featuredGames = featured.map(art => games.find(game => game.art === art)).filter(Boolean);
+const orderedGames = [...featuredGames, ...games.filter(game => !featuredGames.includes(game))];
+
+const grid = document.querySelector('#games');
+const search = document.querySelector('#search');
+const more = document.querySelector('#more');
+const random = document.querySelector('#random');
+const filters = [...document.querySelectorAll('[data-filter]')];
+let filter = 'all';
+let limit = pageSize;
+
+function matchingGames() {
+  const term = search.value.trim().toLocaleLowerCase();
+  return orderedGames.filter(game => {
+    const matchesFilter = filter === 'fable'
+      ? game.model === 'Fable 5.2'
+      : filter === 'all' || game.category === filter;
+    const text = [game.title, game.genre, game.author, game.mode, game.model].join(' ');
+    return matchesFilter && text.toLocaleLowerCase().includes(term);
+  });
 }
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});render()}));
-search.addEventListener('input',render);
-document.querySelector('#random').addEventListener('click',()=>{const candidates=games.filter(g=>filter==='all'||g.category===filter||(filter==='fable'&&g.model==='Fable 5.2'));window.open(candidates[Math.floor(Math.random()*candidates.length)].url,'_blank','noopener,noreferrer')});
-document.querySelectorAll('[data-total]').forEach(el=>el.textContent=String(games.length).padStart(2,'0'));
-const fableTotal = games.filter(game => game.model === 'Fable 5.2').length;
-document.querySelector('[data-fable-total]').textContent = String(fableTotal).padStart(2, '0');
+
+function gameCard(game) {
+  const card = document.createElement('article');
+  card.className = 'game-card';
+  const image = game.image || (game.art === 'hex' ? 'hex-art' : game.art) + '.jpg';
+  const label = game.model || game.mode;
+  const model = label ? `<span class="model-badge">${label}</span>` : '';
+  card.innerHTML = `
+    <a class="game-cover cover-${game.art}" href="${game.url}" target="_blank" rel="noopener noreferrer" aria-label="试玩 ${game.title}">
+      <img src="images/${image}" alt="${game.title}${game.art === 'hex' ? '角色原画' : '游戏画面'}" loading="lazy">
+    </a>
+    <div class="card-body">
+      <div class="game-meta"><span>${game.genre}</span>${model}</div>
+      <h3>${game.title}</h3>
+      <p>${game.desc}</p>
+      <div class="game-links">
+        <a class="play-link" href="${game.url}" target="_blank" rel="noopener noreferrer" aria-label="在线试玩 ${game.title}">在线试玩 ↗</a>
+        <a class="author-link" href="${game.source}" target="_blank" rel="noopener noreferrer" title="${game.mode}">${game.author} ↗</a>
+      </div>
+    </div>`;
+  return card;
+}
+
+function render({ append = false } = {}) {
+  const matching = matchingGames();
+  const visible = matching.slice(0, limit);
+  if (append) {
+    const added = visible.slice(grid.children.length).map(gameCard);
+    grid.append(...added);
+    added[0]?.querySelector('a').focus();
+  } else {
+    grid.replaceChildren(...visible.map(gameCard));
+  }
+  document.querySelector('#empty').hidden = matching.length > 0;
+  document.querySelector('#count').textContent = `已显示 ${visible.length} / ${matching.length} 款`;
+  random.disabled = matching.length === 0;
+  more.hidden = visible.length === matching.length;
+  more.textContent = `加载更多游戏（还有 ${matching.length - visible.length} 款）`;
+}
+
+function restart() {
+  limit = pageSize;
+  render();
+}
+
+filters.forEach(button => button.addEventListener('click', () => {
+  filter = button.dataset.filter;
+  filters.forEach(option => {
+    option.classList.toggle('active', option === button);
+    option.setAttribute('aria-pressed', String(option === button));
+  });
+  restart();
+}));
+search.addEventListener('input', restart);
+more.addEventListener('click', () => {
+  limit += pageSize;
+  render({ append: true });
+});
+random.addEventListener('click', () => {
+  const matching = matchingGames();
+  if (matching.length) {
+    const chosen = matching[Math.floor(Math.random() * matching.length)];
+    window.open(chosen.url, '_blank', 'noopener,noreferrer');
+  }
+});
+const maintenance = document.querySelector('#maintenance');
+const offlineGames = window.GAMES.filter(game => game.availability === 'maintenance');
+if (offlineGames.length) {
+  maintenance.hidden = false;
+  maintenance.append('站点维护中：');
+  offlineGames.forEach((game, index) => {
+    if (index) maintenance.append('、');
+    const link = document.createElement('a');
+    link.href = game.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = game.title;
+    maintenance.append(link);
+  });
+}
+document.querySelector('[data-total]').textContent = games.length;
+document.querySelector('[data-fable-total]').textContent = games.filter(game => game.model === 'Fable 5.2').length;
 render();
