@@ -52,3 +52,10 @@ fable-401.gif | @kevin_t_ngo | https://x.com/kevin_t_ngo/status/2125321244686029
 fable-379.gif | @Rubzem | https://x.com/Rubzem/status/2124142554371502140 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/379.gif
 fable-389.gif | @Thaxnay | https://x.com/Thaxnay/status/2124574054296219939 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/389.gif
 fable-402.gif | @sprezzyyy | https://x.com/sprezzyyy/status/2125321545665192054 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/402.gif
+
+Fable 5.2 game additions
+fable-403.gif | @Tetriss112 | https://x.com/Tetriss112/status/2125302656616849796 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/403.gif
+fable-363.gif | @Rencrypta | https://x.com/Rencrypta/status/2123527249064321465 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/363.gif
+fable-390.gif | @kevin_t_ngo | https://x.com/kevin_t_ngo/status/2124669366512001493 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/390.gif
+fable-298.gif | @LexnLin | https://x.com/LexnLin/status/2121934071429468543 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/298.gif
+fable-377.gif | @KinGao476942 | https://x.com/KinGao476942/status/2123967104601014521 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/377.gif
