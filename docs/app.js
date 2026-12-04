@@ -2,7 +2,9 @@ const games = window.GAMES.filter(game => game.availability !== 'maintenance');
 const pageSize = 9;
 const featured = ['fable-173', 'fable-398', 'fable-379', 'fable-401', 'fable-131', 'fable-329'];
 const featuredGames = featured.map(art => games.find(game => game.art === art)).filter(Boolean);
-const orderedGames = [...featuredGames, ...games.filter(game => !featuredGames.includes(game))];
+const directoryGames = games.filter(game => game.collection === 'threejs');
+const topPicks = [...directoryGames.slice(0, 6), ...featuredGames];
+const orderedGames = [...topPicks, ...games.filter(game => !topPicks.includes(game))];
 
 const grid = document.querySelector('#games');
 const search = document.querySelector('#search');
@@ -15,10 +17,10 @@ let limit = pageSize;
 function matchingGames() {
   const term = search.value.trim().toLocaleLowerCase();
   return orderedGames.filter(game => {
-    const matchesFilter = filter === 'fable'
-      ? game.model === 'Fable 5.2'
-      : filter === 'all' || game.category === filter;
-    const text = [game.title, game.genre, game.author, game.mode, game.model].join(' ');
+    let matchesFilter = filter === 'all' || game.category === filter;
+    if (filter === 'fable') matchesFilter = game.model === 'Fable 5.2';
+    if (filter === 'threejs') matchesFilter = game.collection === 'threejs';
+    const text = [game.title, game.genre, game.author, game.mode, game.model, game.collection].join(' ');
     return matchesFilter && text.toLocaleLowerCase().includes(term);
   });
 }
@@ -103,5 +105,6 @@ if (offlineGames.length) {
   });
 }
 document.querySelector('[data-total]').textContent = games.length;
+document.querySelector('[data-threejs-total]').textContent = directoryGames.length;
 document.querySelector('[data-fable-total]').textContent = games.filter(game => game.model === 'Fable 5.2').length;
 render();

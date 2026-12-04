@@ -59,3 +59,25 @@ fable-363.gif | @Rencrypta | https://x.com/Rencrypta/status/2123527249064321465 
 fable-390.gif | @kevin_t_ngo | https://x.com/kevin_t_ngo/status/2124669366512001493 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/390.gif
 fable-298.gif | @LexnLin | https://x.com/LexnLin/status/2121934071429468543 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/298.gif
 fable-377.gif | @KinGao476942 | https://x.com/KinGao476942/status/2123967104601014521 | https://github.com/fengyiqicoder/awesome-fable-5.2/blob/main/assets/gifs/377.gif
+
+Three.js Games selection (2026-12-04)
+three-foldline-gemini-4-neon.jpg | Conor Dart | https://threejs.cc/en/item/foldline-gemini-4-neon/ | https://games.threejs.cc/assets/posters/foldline-gemini-4-neon.webp
+three-sumiro-xikhar.jpg | xikhar | https://threejs.cc/en/item/sumiro-xikhar/ | https://games.threejs.cc/assets/posters/sumiro-xikhar-20261203.jpg
+three-lowlight-kevintngo.jpg | Kevin Ngo | https://threejs.cc/en/item/lowlight-kevintngo/ | https://games.threejs.cc/assets/posters/lowlight-kevintngo.webp
+three-cold-signal-fable-52.jpg | Yusuf K | https://threejs.cc/en/item/cold-signal-fable-52/ | https://games.threejs.cc/assets/posters/cold-signal-fable-52.webp
+three-stet-gemini-4-neon.jpg | ApkalluWorks | https://threejs.cc/en/item/stet-gemini-4-neon/ | https://games.threejs.cc/assets/posters/stet-gemini-4-neon.webp
+three-kickoff.jpg | Blendi | https://threejs.cc/en/item/kickoff-threejs/ | https://games.threejs.cc/assets/posters/kickoff-threejs-hd-20261128.jpg
+three-dead-headway-gus-castillo.jpg | Gus Castillo | https://threejs.cc/en/item/dead-headway-gus-castillo/ | https://games.threejs.cc/assets/posters/dead-headway-gus-castillo-20261203.jpg
+three-cozy-bakery.jpg | Gonçalo Canhoto | https://threejs.cc/en/item/cozy-bakery-threejs/ | https://games.threejs.cc/assets/posters/cozy-bakery-threejs-hd-20261128.jpg
+three-acher249-codevember-portal.jpg | Adam Chernick | https://threejs.cc/en/item/acher249-codevember-portal/ | https://games.threejs.cc/assets/posters/acher249-codevember-portal-20261130.jpg
+three-a-journey-fable-52.jpg | Ball Zee | https://threejs.cc/en/item/a-journey-fable-52/ | https://games.threejs.cc/assets/posters/a-journey-fable-52.webp
+three-circus-maximus-astra.jpg | Serik / sshayahmet | https://threejs.cc/en/item/circus-maximus-astra/ | https://games.threejs.cc/assets/posters/circus-maximus-astra.webp
+three-acher249-codevember-burrow.jpg | Adam Chernick | https://threejs.cc/en/item/acher249-codevember-burrow/ | https://games.threejs.cc/assets/posters/acher249-codevember-burrow-20261130.jpg
+three-firefly-jar.jpg | Prasenjit | https://threejs.cc/en/item/firefly-jar-threejs/ | https://games.threejs.cc/assets/posters/firefly-jar-threejs-hd-20261128.jpg
+three-acher249-codevember-labyrinth.jpg | Adam Chernick | https://threejs.cc/en/item/acher249-codevember-labyrinth/ | https://games.threejs.cc/assets/posters/acher249-codevember-labyrinth-20261129.jpg
+three-fall-line.jpg | BananaOfMercy | https://threejs.cc/en/item/fall-line-threejs/ | https://games.threejs.cc/assets/posters/fall-line-threejs-hd-20261128.jpg
+three-paper-snow-fable-52.jpg | Prasenjit | https://threejs.cc/en/item/paper-snow-fable-52/ | https://games.threejs.cc/assets/posters/paper-snow-fable-52.webp
+three-frog-ferry-gemini-4-neon.jpg | Chiro Visuals | https://threejs.cc/en/item/frog-ferry-gemini-4-neon/ | https://games.threejs.cc/assets/posters/frog-ferry-gemini-4-neon.webp
+three-romescaper-fable-52.jpg | MMPB | https://threejs.cc/en/item/romescaper-fable-52/ | https://games.threejs.cc/assets/posters/romescaper-fable-52.webp
+three-knock-it-off.jpg | Fowl Labs | https://threejs.cc/en/item/knock-it-off-threejs/ | https://games.threejs.cc/assets/posters/knock-it-off-threejs-hd-20261128.jpg
+three-ringfall.jpg | Rehan Sheikh | https://threejs.cc/en/item/ringfall-threejs/ | https://games.threejs.cc/assets/posters/ringfall-threejs-hd-20261128.jpg
